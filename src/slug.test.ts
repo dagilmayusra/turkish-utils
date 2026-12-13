@@ -53,6 +53,10 @@ describe('validateTCKN', () => {
   test('Harf içerirse false döner', () => {
     expect(validateTCKN('1234567890a')).toBe(false)
   })
+
+  test('Ara işlem negatif olsa da geçerli numarayı kabul eder', () => {
+  expect(validateTCKN('19090909018')).toBe(true)
+})
 })
 
 describe('formatIBAN', () => {
@@ -99,4 +103,7 @@ describe('capitalizeTurkish', () => {
   test('i harfini İ yapar', () => {
     expect(capitalizeTurkish('işaret')).toBe('İşaret')
   })
+  test('Büyük harfle yazılmış I ve İ harflerini korur', () => {
+  expect(capitalizeTurkish('IŞIK İNCİ')).toBe('Işık İnci')
+})
 })

@@ -1,15 +1,10 @@
 export function capitalizeTurkish(text: string): string {
   return text
-    .toLowerCase()
-    .replace(/ğ/g, 'ğ')
+    .toLocaleLowerCase('tr-TR')
     .split(' ')
     .map(word => {
       if (!word) return word
-      const first = word[0]
-        .replace('i', 'İ')
-        .replace('ı', 'I')
-        .toUpperCase()
-      return first + word.slice(1)
+      return word[0].toLocaleUpperCase('tr-TR') + word.slice(1)
     })
     .join(' ')
 }
